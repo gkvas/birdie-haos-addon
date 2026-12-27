@@ -1,5 +1,5 @@
 name: Birdie
-version: "0.4.6"
+version: "0.5.0"
 slug: birdie
 description: Birdie LLM agent wired to the Home Assistant MCP Server
 url: https://github.com/gkvas/birdie-haos-addon/tree/main/birdie
@@ -33,6 +33,7 @@ options:
   ha_url: http://homeassistant:8123
   ha_token: ""
   extra_skills: []
+  enable_entity_lookup: false
   enable_conversation_api: true
   api_secret: ""
 schema:
@@ -43,5 +44,6 @@ schema:
   ha_token: password
   extra_skills:
     - str
+  enable_entity_lookup: bool?
   enable_conversation_api: bool
   api_secret: password

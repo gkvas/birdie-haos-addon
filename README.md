@@ -29,6 +29,8 @@ Birdie add-on ── LLM (vendor/model from config)
    - `ha_url` — defaults to `http://homeassistant:8123` (internal; leave as-is)
    - `extra_skills` — optional, e.g. `Shell`, `DuckDuckGo` (off by default; see
      the security note below)
+   - `enable_entity_lookup` — optional, off by default; read-only search over all
+     entities, including ones not exposed to Assist (see the add-on docs).
    - `enable_conversation_api` / `api_secret` — optional; only needed for the
      **conversation agent** (Assist) integration below
 4. **Start** the add-on, then open **Birdie** from the sidebar.

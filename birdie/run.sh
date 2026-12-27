@@ -28,8 +28,22 @@ sed -e "s|\${HA_URL}|${HA_URL}|g" \
     -e "s|\${HA_TOKEN}|${HA_TOKEN}|g" \
     /skill/SKILL.MD.tmpl > "${SKILL_DIR}/SKILL.MD"
 
-# Auto-enable home_assistant plus any extra skills the user opted into.
-SKILLS_JSON=$(jq -c '(["home_assistant"] + (.extra_skills // []))' "${OPTIONS}")
+# Optional read-only entity search (works for entities not exposed to Assist).
+# Opt-in: it bypasses the Assist exposure list for reads, so it is only installed
+# when the option is explicitly true.
+LOOKUP_DIR="${HOME}/.birdie/skills/ha_entity_lookup"
+rm -rf "${LOOKUP_DIR}"
+BASE_SKILLS='["home_assistant"]'
+if [ "$(jq -r '.enable_entity_lookup' "${OPTIONS}")" = "true" ]; then
+    mkdir -p "${LOOKUP_DIR}"
+    cp /skill/ha_entity_lookup/SKILL.MD /skill/ha_entity_lookup/tools.py "${LOOKUP_DIR}/"
+    # Read by the lookup tool; inherited by both the terminal and the conversation API.
+    export HA_URL HA_TOKEN
+    BASE_SKILLS='["home_assistant","ha_entity_lookup"]'
+fi
+
+# Auto-enable the built-in skills plus any extra skills the user opted into.
+SKILLS_JSON=$(jq -c --argjson base "${BASE_SKILLS}" '($base + (.extra_skills // []))' "${OPTIONS}")
 export LLM_PROVIDER_CONFIG
 LLM_PROVIDER_CONFIG=$(jq -nc \
     --arg vendor "${VENDOR}" \
